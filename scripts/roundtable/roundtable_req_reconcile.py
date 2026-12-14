@@ -1,0 +1,150 @@
+"""Compatibility imports and command line for existing review scripts."""
+
+import random as random
+import time as time
+
+from req_roundtable.cache import ReplayCacheArchive as ReplayCacheArchive
+from req_roundtable.cache import ScoreKey as ScoreKey
+from req_roundtable.cache import backfill_case as backfill_case
+from req_roundtable.cache import backfill_main as backfill_main
+from req_roundtable.cache import discover_case_dirs as discover_case_dirs
+from req_roundtable.cache import extract_failure_markers as extract_failure_markers
+from req_roundtable.cache import extract_replay_cache_to_dir as extract_replay_cache_to_dir
+from req_roundtable.cache import extract_success_payloads as extract_success_payloads
+from req_roundtable.cache import load_jsonl as load_jsonl
+from req_roundtable.cache import load_replay_cache_index as load_replay_cache_index
+from req_roundtable.cache import load_round0_cache_entry as load_round0_cache_entry
+from req_roundtable.cache import round0_cache_error_path as round0_cache_error_path
+from req_roundtable.cache import round0_cache_payload_path as round0_cache_payload_path
+from req_roundtable.cache import safe_path_component as safe_path_component
+from req_roundtable.cache import save_round0_cache_error as save_round0_cache_error
+from req_roundtable.cache import save_round0_cache_payload as save_round0_cache_payload
+from req_roundtable.dimensions import DIM_SHORT as DIM_SHORT
+from req_roundtable.dimensions import DIMENSIONS as DIMENSIONS
+from req_roundtable.dimensions import INPUT_DIM_ALIASES as INPUT_DIM_ALIASES
+from req_roundtable.dimensions import SHORT_DIM as SHORT_DIM
+from req_roundtable.io_utils import append_jsonl as append_jsonl
+from req_roundtable.io_utils import empty_df as empty_df
+from req_roundtable.io_utils import ensure_dir as ensure_dir
+from req_roundtable.io_utils import load_requirements_csv as load_requirements_csv
+from req_roundtable.io_utils import normalize_item as normalize_item
+from req_roundtable.io_utils import read_csv_smart as read_csv_smart
+from req_roundtable.json_repair import _JSON_FENCE_RE as _JSON_FENCE_RE
+from req_roundtable.json_repair import IssueSchema as IssueSchema
+from req_roundtable.json_repair import RoundtableRevisionSchema as RoundtableRevisionSchema
+from req_roundtable.json_repair import ScoringPayloadSchema as ScoringPayloadSchema
+from req_roundtable.json_repair import (
+    _escape_unescaped_quotes_in_ascii_strings as _escape_unescaped_quotes_in_ascii_strings,
+)
+from req_roundtable.json_repair import _extract_balanced_json as _extract_balanced_json
+from req_roundtable.json_repair import (
+    _normalize_fullwidth_punct_outside_ascii_strings as _normalize_fullwidth_punct_outside_ascii_strings,
+)
+from req_roundtable.json_repair import _repair_to_strict_json as _repair_to_strict_json
+from req_roundtable.json_repair import _strip_code_fence as _strip_code_fence
+from req_roundtable.json_repair import extract_first_json as extract_first_json
+from req_roundtable.json_repair import validate_scoring_payload as validate_scoring_payload
+from req_roundtable.legacy_cli import main as main
+from req_roundtable.llm_client import DEFAULT_MIN_REQUEST_INTERVAL as DEFAULT_MIN_REQUEST_INTERVAL
+from req_roundtable.llm_client import DEFAULT_REQUEST_TIMEOUT as DEFAULT_REQUEST_TIMEOUT
+from req_roundtable.llm_client import MAX_429_RETRIES as MAX_429_RETRIES
+from req_roundtable.llm_client import MAX_RETRIES as MAX_RETRIES
+from req_roundtable.llm_client import MAX_TIMEOUT_RETRIES as MAX_TIMEOUT_RETRIES
+from req_roundtable.llm_client import RETRY_429_BASE_SLEEP as RETRY_429_BASE_SLEEP
+from req_roundtable.llm_client import RETRY_429_JITTER as RETRY_429_JITTER
+from req_roundtable.llm_client import RETRY_429_MAX_SLEEP as RETRY_429_MAX_SLEEP
+from req_roundtable.llm_client import RETRY_SLEEP as RETRY_SLEEP
+from req_roundtable.llm_client import RETRY_TIMEOUT_BASE_SLEEP as RETRY_TIMEOUT_BASE_SLEEP
+from req_roundtable.llm_client import RETRY_TIMEOUT_JITTER as RETRY_TIMEOUT_JITTER
+from req_roundtable.llm_client import RETRY_TIMEOUT_MAX_SLEEP as RETRY_TIMEOUT_MAX_SLEEP
+from req_roundtable.llm_client import LLMProvider as LLMProvider
+from req_roundtable.llm_client import MockLLMProvider as MockLLMProvider
+from req_roundtable.llm_client import OpenAICompatProvider as OpenAICompatProvider
+from req_roundtable.llm_client import Rater as Rater
+from req_roundtable.llm_client import call_llm_json as call_llm_json
+from req_roundtable.llm_client import compute_retry_delay_seconds as compute_retry_delay_seconds
+from req_roundtable.llm_client import dump_invalid_output as dump_invalid_output
+from req_roundtable.llm_client import get_http_status as get_http_status
+from req_roundtable.llm_client import is_skippable_rater_error as is_skippable_rater_error
+from req_roundtable.llm_client import parse_retry_after_seconds as parse_retry_after_seconds
+from req_roundtable.outlier import DEFAULT_OUTLIER_DELTA as DEFAULT_OUTLIER_DELTA
+from req_roundtable.outlier import DEFAULT_TAU_BAD as DEFAULT_TAU_BAD
+from req_roundtable.outlier import DEFAULT_TAU_GOOD as DEFAULT_TAU_GOOD
+from req_roundtable.outlier import OUTLIER_DECISION_COLUMNS as OUTLIER_DECISION_COLUMNS
+from req_roundtable.outlier import OUTLIER_EVENT_COLUMNS as OUTLIER_EVENT_COLUMNS
+from req_roundtable.outlier import OUTLIER_QUALITY_COLUMNS as OUTLIER_QUALITY_COLUMNS
+from req_roundtable.outlier import _contains_any as _contains_any
+from req_roundtable.outlier import _has_measurement as _has_measurement
+from req_roundtable.outlier import _score_evidence as _score_evidence
+from req_roundtable.outlier import _score_falsifiable as _score_falsifiable
+from req_roundtable.outlier import _score_rewrite_exec as _score_rewrite_exec
+from req_roundtable.outlier import _score_specificity as _score_specificity
+from req_roundtable.outlier import _score_taxonomy_fit as _score_taxonomy_fit
+from req_roundtable.outlier import build_outlier_events as build_outlier_events
+from req_roundtable.outlier import compute_outlier_quality as compute_outlier_quality
+from req_roundtable.roundtable import CANDIDATE_PAIR_COLUMNS as CANDIDATE_PAIR_COLUMNS
+from req_roundtable.roundtable import DEFAULT_EPS_SCORE as DEFAULT_EPS_SCORE
+from req_roundtable.roundtable import DEFAULT_MAX_ROUNDS as DEFAULT_MAX_ROUNDS
+from req_roundtable.roundtable import DEFAULT_TAU_JACCARD as DEFAULT_TAU_JACCARD
+from req_roundtable.roundtable import DEFAULT_THETA_RATIO as DEFAULT_THETA_RATIO
+from req_roundtable.roundtable import DEFAULT_TOPK_ISSUES as DEFAULT_TOPK_ISSUES
+from req_roundtable.roundtable import DISCUSS_SYSTEM as DISCUSS_SYSTEM
+from req_roundtable.roundtable import DISCUSS_USER_TEMPLATE as DISCUSS_USER_TEMPLATE
+from req_roundtable.roundtable import Q_MAP_COLUMNS as Q_MAP_COLUMNS
+from req_roundtable.roundtable import TEMPERATURE_DISCUSS as TEMPERATURE_DISCUSS
+from req_roundtable.roundtable import build_topk_issues_block as build_topk_issues_block
+from req_roundtable.roundtable import export_excel as export_excel
+from req_roundtable.roundtable import issue_support_scores as issue_support_scores
+from req_roundtable.roundtable import jaccard as jaccard
+from req_roundtable.roundtable import prepare_treatment_context as prepare_treatment_context
+from req_roundtable.roundtable import run_mock_demo as run_mock_demo
+from req_roundtable.roundtable import run_roundtable as run_roundtable
+from req_roundtable.roundtable import team_issues_set as team_issues_set
+from req_roundtable.scoring import HOTCELL_RULES as HOTCELL_RULES
+from req_roundtable.scoring import SCORING_SYSTEM as SCORING_SYSTEM
+from req_roundtable.scoring import SCORING_USER_TEMPLATE as SCORING_USER_TEMPLATE
+from req_roundtable.scoring import TEMPERATURE_SCORE as TEMPERATURE_SCORE
+from req_roundtable.scoring import (
+    collect_initial_scoring_outputs as collect_initial_scoring_outputs,
+)
+from req_roundtable.scoring import compute_consensus_stats as compute_consensus_stats
+from req_roundtable.scoring import flatten_scoring_output as flatten_scoring_output
+from req_roundtable.scoring import mark_hot_cells as mark_hot_cells
+from req_roundtable.scoring import score_requirement as score_requirement
+from req_roundtable.scoring import weighted_team_score as weighted_team_score
+from req_roundtable.treatments import TREATMENT_ALIASES as TREATMENT_ALIASES
+from req_roundtable.treatments import TREATMENT_CONFIGS as TREATMENT_CONFIGS
+from req_roundtable.treatments import TreatmentConfig as TreatmentConfig
+from req_roundtable.treatments import canonicalize_treatment_name as canonicalize_treatment_name
+from req_roundtable.treatments import load_raters_from_models_json as load_raters_from_models_json
+from req_roundtable.treatments import resolve_treatment_config as resolve_treatment_config
+from req_roundtable.treatments import select_treatment_raters as select_treatment_raters
+from req_roundtable.weighting import DEFAULT_BETA_WEIGHT as DEFAULT_BETA_WEIGHT
+from req_roundtable.weighting import DEFAULT_DOC_EVIDENCE_PRIOR as DEFAULT_DOC_EVIDENCE_PRIOR
+from req_roundtable.weighting import DEFAULT_LAMBDA_BAD as DEFAULT_LAMBDA_BAD
+from req_roundtable.weighting import DEFAULT_WEIGHT_SCORE_PRIOR as DEFAULT_WEIGHT_SCORE_PRIOR
+from req_roundtable.weighting import LAMBDA_BAD_GLOBAL as LAMBDA_BAD_GLOBAL
+from req_roundtable.weighting import LAMBDA_BAD_HOT as LAMBDA_BAD_HOT
+from req_roundtable.weighting import LAMBDA_GOOD_HOT as LAMBDA_GOOD_HOT
+from req_roundtable.weighting import MODEL_PROFILE_COLUMNS as MODEL_PROFILE_COLUMNS
+from req_roundtable.weighting import OUTLIER_METRICS_WEIGHTS as OUTLIER_METRICS_WEIGHTS
+from req_roundtable.weighting import (
+    augment_missing_good_issue_rows as augment_missing_good_issue_rows,
+)
+from req_roundtable.weighting import build_default_model_profile as build_default_model_profile
+from req_roundtable.weighting import (
+    compute_weights_from_analyze_report as compute_weights_from_analyze_report,
+)
+from req_roundtable.weighting import compute_weights_from_outliers as compute_weights_from_outliers
+from req_roundtable.weighting import load_hotcell_labels as load_hotcell_labels
+from req_roundtable.weighting import load_model_labels as load_model_labels
+from req_roundtable.weighting import load_weights_csv as load_weights_csv
+from req_roundtable.weighting import minmax_norm as minmax_norm
+from req_roundtable.weighting import normalize_weight_map as normalize_weight_map
+from req_roundtable.weighting import recalibrate_conf as recalibrate_conf
+from req_roundtable.weighting import stable_softmax as stable_softmax
+
+_append_jsonl = append_jsonl
+
+if __name__ == "__main__":
+    main()
