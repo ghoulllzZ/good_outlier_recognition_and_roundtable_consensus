@@ -1,0 +1,13 @@
+﻿comparison,metric,n_docs_paired,n_nonzero,wins,ties,losses,median_delta,mean_delta,p_value,rank_biserial,holm_p_value,family
+full_method vs equal_weight_aggregation,macro_precision,10,10,6,0,4,0.010524885137874,0.01307906024669191,0.76953125,0.12727272727272726,1.0,primary (Holm over 3)
+full_method vs roundtable_no_weighting,macro_precision,10,10,7,0,3,0.0459500924893626,0.026814425798319302,0.322265625,0.38181818181818183,0.966796875,primary (Holm over 3)
+full_method vs single_llm_family_mean,macro_precision,10,10,6,0,4,0.01769835426646038,0.01324272741317686,0.556640625,0.23636363636363636,1.0,primary (Holm over 3)
+full_method vs full_method_equal_weights,macro_precision,10,3,2,7,1,0.0,-0.0009130708503275187,1.0,0.0,,weighting ablation
+full_method vs equal_weight_aggregation,micro_precision,10,10,7,0,3,0.022018618493909188,0.1209924810730745,0.232421875,0.45454545454545453,0.232421875,primary (Holm over 3)
+full_method vs roundtable_no_weighting,micro_precision,10,10,8,0,2,0.1679674331923631,0.16557399371765244,0.064453125,0.6727272727272727,0.193359375,primary (Holm over 3)
+full_method vs single_llm_family_mean,micro_precision,10,10,7,0,3,0.15506913063547528,0.14318871285509888,0.083984375,0.6363636363636364,0.193359375,primary (Holm over 3)
+full_method vs full_method_equal_weights,micro_precision,10,3,2,7,1,0.0,-0.0036358092044567513,1.0,0.0,,weighting ablation
+full_method vs doc GT base rate,micro_precision,10,10,8,0,2,0.2244734432234432,0.20705659526609105,0.037109375,0.7454545454545455,,above-chance check
+equal_weight_aggregation vs doc GT base rate,micro_precision,10,10,10,0,0,0.04229420826559433,0.08606411419301656,0.001953125,1.0,,above-chance check
+roundtable_no_weighting vs doc GT base rate,micro_precision,10,10,9,0,1,0.026939091048605823,0.04148260154843864,0.02734375,0.7818181818181819,,above-chance check
+single_llm_family_mean vs doc GT base rate,micro_precision,10,10,10,0,0,0.04987931196319105,0.06386788241099217,0.001953125,1.0,,above-chance check

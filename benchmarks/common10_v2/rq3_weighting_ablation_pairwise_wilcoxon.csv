@@ -1,0 +1,2 @@
+﻿comparison,n_docs,median_delta_macro_f1,mean_delta_macro_f1,mean_delta_predicted_count,p_value,rank_biserial,holm_p_value
+full_method vs full_method_equal_weights,3,0.0,0.000726622724478998,-1.7,0.75,0.3333333333333333,0.75

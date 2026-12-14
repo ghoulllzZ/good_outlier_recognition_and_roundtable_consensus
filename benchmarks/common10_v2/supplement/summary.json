@@ -1,0 +1,74 @@
+{
+  "scope": "common10_v2_excluding_2001_hats",
+  "docs": [
+    "1998 - themas",
+    "2002 - evla back",
+    "2003 - tachonet",
+    "2004 - rlcs",
+    "2005 - phin",
+    "2007 - puget sound",
+    "2009 - inventory 2.0",
+    "2009 - peppol",
+    "2010 - blit draft",
+    "2010 - fishing"
+  ],
+  "ground_truth": "data\\ground_truth\\GT\\final_ground_truth_current11_v2.csv",
+  "decision_counts": {
+    "good": 26,
+    "uncertain": 19,
+    "bad": 15
+  },
+  "partA_tests": {
+    "claim_correct_good_vs_bad": {
+      "table": [
+        [
+          15,
+          11
+        ],
+        [
+          14,
+          1
+        ]
+      ],
+      "odds_ratio": 0.09740259740259741,
+      "p_value": 0.02985043306588712
+    },
+    "claim_correct_good_vs_non_good": {
+      "table": [
+        [
+          15,
+          11
+        ],
+        [
+          21,
+          13
+        ]
+      ],
+      "odds_ratio": 0.8441558441558441,
+      "p_value": 0.7949149489810743
+    },
+    "defect_claim_precision_good_vs_non_good": {
+      "table": [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          13
+        ]
+      ],
+      "odds_ratio": 0.0,
+      "p_value": 1.0
+    },
+    "Q_correct_vs_incorrect": {
+      "n_correct": 36,
+      "n_incorrect": 24,
+      "median_Q_correct": 0.5833333333333334,
+      "median_Q_incorrect": 0.4166666666666667,
+      "U": 413.0,
+      "p_value": 0.7784150549398564,
+      "cliffs_delta": -0.04398148148148148
+    }
+  }
+}

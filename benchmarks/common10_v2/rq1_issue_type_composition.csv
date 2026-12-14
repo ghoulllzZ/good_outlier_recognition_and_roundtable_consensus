@@ -1,0 +1,9 @@
+﻿set_name,defect_type,count,share
+issues_r0_unique,U,154,0.2520458265139116
+issues_r0_unique,A,158,0.25859247135842883
+issues_r0_unique,C,122,0.19967266775777415
+issues_r0_unique,V,177,0.2896890343698854
+final_problems,U,2,0.012578616352201259
+final_problems,A,63,0.39622641509433965
+final_problems,C,0,0.0
+final_problems,V,94,0.5911949685534591

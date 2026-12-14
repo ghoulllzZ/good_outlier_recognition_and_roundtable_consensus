@@ -1,0 +1,4 @@
+﻿treatment_key,n_docs,issue_converged_rate,score_converged_rate,mean_last_issue_jaccard,mean_last_max_score_diff,mean_rounds_executed
+full_method,10,1.0,0.0,0.9838461538461539,0.781945058355803,2.9
+roundtable_no_weighting,10,0.9,0.0,0.9002276781025944,1.178897957597648,2.3
+full_method_equal_weights,10,1.0,0.0,0.9801515151515151,0.8336304192019692,2.7

@@ -1,0 +1,61 @@
+﻿rater,item,dim,dimension,score,confidence,baseline_median,deviation,abs_deviation,delta,decision,Q,hard_fail,doc_id,gt_key,gt,claim_defect,claim_correct,in_final,base_rate_doc_dim
+deepseek,R9,V,Verifiable,3,0.7,1.0,2.0,2.0,2,good,0.8333333333333334,False,1998 - themas,1998 - themas::R9::V,0,False,True,True,0.0392156862745098
+kimi,R83,V,Verifiable,5,1.0,2.5,2.5,2.5,2,bad,0.3333333333333333,True,1998 - themas,1998 - themas::R83::V,0,False,True,False,0.0392156862745098
+kimi,R86,V,Verifiable,5,1.0,3.0,2.0,2.0,2,bad,0.3333333333333333,True,1998 - themas,1998 - themas::R86::V,0,False,True,False,0.0392156862745098
+deepseek,R14,V,Verifiable,3,0.7,1.0,2.0,2.0,2,good,0.8333333333333334,False,2002 - evla back,2002 - evla back::R14::V,0,False,True,True,0.1320754716981132
+deepseek,R58,V,Verifiable,3,0.7,1.0,2.0,2.0,2,good,0.8333333333333334,False,2002 - evla back,2002 - evla back::R58::V,1,False,False,True,0.1320754716981132
+deepseek,R1,C,Correctness,5,0.9,3.0,2.0,2.0,2,bad,0.25,True,2003 - tachonet,2003 - tachonet::R1::C,0,False,True,False,0.0
+deepseek,R28,V,Verifiable,3,0.7,1.0,2.0,2.0,2,uncertain,0.4166666666666667,False,2003 - tachonet,2003 - tachonet::R28::V,0,False,True,False,0.09090909090909091
+deepseek,R36,A,Unambiguous,3,0.7,1.0,2.0,2.0,2,good,0.75,False,2003 - tachonet,2003 - tachonet::R36::A,0,False,True,True,0.10909090909090909
+deepseek,R9,C,Correctness,4,0.9,2.0,2.0,2.0,2,bad,0.25,True,2003 - tachonet,2003 - tachonet::R9::C,0,False,True,False,0.0
+glm5,R8,U,Understandable,4,0.9,2.0,2.0,2.0,2,bad,0.3333333333333333,True,2003 - tachonet,2003 - tachonet::R8::U,0,False,True,False,0.0
+kimi,R1,V,Verifiable,3,0.8,1.0,2.0,2.0,2,good,0.8333333333333334,False,2003 - tachonet,2003 - tachonet::R1::V,0,False,True,True,0.09090909090909091
+kimi,R2,V,Verifiable,3,0.7,1.0,2.0,2.0,2,good,0.75,False,2003 - tachonet,2003 - tachonet::R2::V,0,False,True,True,0.09090909090909091
+deepseek,R159,A,Unambiguous,3,0.7,1.0,2.0,2.0,2,good,0.75,False,2004 - rlcs,2004 - rlcs::R159::A,1,False,False,True,0.08205128205128205
+kimi,R102,U,Understandable,4,0.9,2.0,2.0,2.0,2,bad,0.1666666666666667,True,2004 - rlcs,2004 - rlcs::R102::U,0,False,True,False,0.08205128205128205
+kimi,R192,V,Verifiable,4,0.7,2.0,2.0,2.0,2,bad,0.25,True,2004 - rlcs,2004 - rlcs::R192::V,0,False,True,False,0.010256410256410256
+kimi,R91,C,Correctness,4,0.7,2.0,2.0,2.0,2,bad,0.5,True,2004 - rlcs,2004 - rlcs::R91::C,0,False,True,False,0.010256410256410256
+qwen,R108,V,Verifiable,1,0.95,3.0,-2.0,2.0,2,uncertain,0.4166666666666667,False,2004 - rlcs,2004 - rlcs::R108::V,0,True,False,False,0.010256410256410256
+qwen,R110,V,Verifiable,1,0.95,3.0,-2.0,2.0,2,good,0.8333333333333334,False,2004 - rlcs,2004 - rlcs::R110::V,0,True,False,True,0.010256410256410256
+glm5,R21,U,Understandable,4,0.9,2.0,2.0,2.0,2,bad,0.1666666666666667,True,2007 - puget sound,2007 - puget sound::R21::U,0,False,True,False,0.0
+glm5,R45,U,Understandable,4,0.9,2.0,2.0,2.0,2,bad,0.1666666666666667,True,2007 - puget sound,2007 - puget sound::R45::U,0,False,True,False,0.0
+deepseek,R61,V,Verifiable,4,0.7,2.0,2.0,2.0,2,bad,0.4166666666666667,True,2009 - inventory 2.0,2009 - inventory 2.0::R61::V,0,False,True,False,0.02040816326530612
+deepseek,R93,V,Verifiable,3,0.7,1.0,2.0,2.0,2,good,0.6666666666666666,False,2009 - inventory 2.0,2009 - inventory 2.0::R93::V,1,False,False,True,0.02040816326530612
+glm5,R53,C,Correctness,1,1.0,3.0,-2.0,2.0,2,uncertain,0.4166666666666667,False,2009 - inventory 2.0,2009 - inventory 2.0::R53::C,0,True,False,False,0.0
+glm5,R61,U,Understandable,4,0.9,2.0,2.0,2.0,2,bad,0.25,True,2009 - inventory 2.0,2009 - inventory 2.0::R61::U,0,False,True,False,0.0
+kimi,R1,V,Verifiable,3,0.7,1.0,2.0,2.0,2,good,0.6666666666666666,False,2009 - inventory 2.0,2009 - inventory 2.0::R1::V,0,False,True,True,0.02040816326530612
+openai_gpt,R6,V,Verifiable,2,0.8,4.0,-2.0,2.0,2,good,0.8333333333333334,False,2009 - inventory 2.0,2009 - inventory 2.0::R6::V,0,True,False,False,0.02040816326530612
+qwen,R11,U,Understandable,2,0.9,4.0,-2.0,2.0,2,uncertain,0.3333333333333333,False,2009 - inventory 2.0,2009 - inventory 2.0::R11::U,0,True,False,False,0.0
+qwen,R36,U,Understandable,2,0.85,4.0,-2.0,2.0,2,uncertain,0.3333333333333333,False,2009 - inventory 2.0,2009 - inventory 2.0::R36::U,0,True,False,False,0.0
+deepseek,R123,V,Verifiable,3,0.7,1.0,2.0,2.0,2,good,0.6666666666666666,False,2009 - peppol,2009 - peppol::R123::V,0,False,True,True,0.06818181818181818
+deepseek,R17,A,Unambiguous,3,0.7,1.0,2.0,2.0,2,uncertain,0.5833333333333334,False,2009 - peppol,2009 - peppol::R17::A,0,False,True,False,0.20454545454545456
+deepseek,R17,V,Verifiable,3,0.7,1.0,2.0,2.0,2,good,0.8333333333333334,False,2009 - peppol,2009 - peppol::R17::V,0,False,True,True,0.06818181818181818
+deepseek,R171,A,Unambiguous,3,0.7,1.0,2.0,2.0,2,uncertain,0.5833333333333334,False,2009 - peppol,2009 - peppol::R171::A,0,False,True,False,0.20454545454545456
+deepseek,R24,V,Verifiable,3,0.7,1.0,2.0,2.0,2,good,0.6666666666666666,False,2009 - peppol,2009 - peppol::R24::V,1,False,False,True,0.06818181818181818
+deepseek,R5,A,Unambiguous,3,0.8,1.0,2.0,2.0,2,uncertain,0.5833333333333334,False,2009 - peppol,2009 - peppol::R5::A,0,False,True,False,0.20454545454545456
+deepseek,R80,V,Verifiable,3,0.7,1.0,2.0,2.0,2,good,0.6666666666666666,False,2009 - peppol,2009 - peppol::R80::V,0,False,True,True,0.06818181818181818
+deepseek,R87,V,Verifiable,3,0.7,1.0,2.0,2.0,2,bad,0.25,False,2009 - peppol,2009 - peppol::R87::V,0,False,True,False,0.06818181818181818
+kimi,R46,V,Verifiable,3,0.7,1.0,2.0,2.0,2,good,0.9166666666666666,False,2009 - peppol,2009 - peppol::R46::V,0,False,True,True,0.06818181818181818
+kimi,R65,V,Verifiable,3,0.7,1.0,2.0,2.0,2,good,0.75,False,2009 - peppol,2009 - peppol::R65::V,0,False,True,True,0.06818181818181818
+qwen,R34,V,Verifiable,1,0.95,3.0,-2.0,2.0,2,bad,0.25,False,2009 - peppol,2009 - peppol::R34::V,0,True,False,False,0.06818181818181818
+qwen,R37,V,Verifiable,1,0.95,3.0,-2.0,2.0,2,good,0.75,False,2009 - peppol,2009 - peppol::R37::V,0,True,False,True,0.06818181818181818
+qwen,R49,V,Verifiable,1,0.95,3.0,-2.0,2.0,2,good,1.0,False,2009 - peppol,2009 - peppol::R49::V,0,True,False,True,0.06818181818181818
+qwen,R57,V,Verifiable,1,0.95,3.0,-2.0,2.0,2,uncertain,0.4166666666666667,False,2009 - peppol,2009 - peppol::R57::V,1,True,True,False,0.06818181818181818
+qwen,R62,V,Verifiable,1,0.95,3.0,-2.0,2.0,2,uncertain,0.3333333333333333,False,2009 - peppol,2009 - peppol::R62::V,0,True,False,False,0.06818181818181818
+qwen,R11,V,Verifiable,1,0.95,3.0,-2.0,2.0,2,uncertain,0.4166666666666667,False,2010 - blit draft,2010 - blit draft::R11::V,0,True,False,False,0.037037037037037035
+qwen,R12,V,Verifiable,1,0.95,3.0,-2.0,2.0,2,uncertain,0.4166666666666667,False,2010 - blit draft,2010 - blit draft::R12::V,0,True,False,False,0.037037037037037035
+qwen,R14,V,Verifiable,1,0.95,3.0,-2.0,2.0,2,uncertain,0.4166666666666667,False,2010 - blit draft,2010 - blit draft::R14::V,0,True,False,False,0.037037037037037035
+qwen,R38,V,Verifiable,1,0.98,3.0,-2.0,2.0,2,uncertain,0.4166666666666667,False,2010 - blit draft,2010 - blit draft::R38::V,0,True,False,False,0.037037037037037035
+qwen,R46,V,Verifiable,1,0.95,3.0,-2.0,2.0,2,uncertain,0.4166666666666667,False,2010 - blit draft,2010 - blit draft::R46::V,0,True,False,False,0.037037037037037035
+deepseek,R2,V,Verifiable,3,0.7,1.0,2.0,2.0,2,good,0.6666666666666666,False,2010 - fishing,2010 - fishing::R2::V,1,False,False,True,0.054945054945054944
+deepseek,R28,V,Verifiable,3,0.7,1.0,2.0,2.0,2,good,0.9166666666666666,False,2010 - fishing,2010 - fishing::R28::V,0,False,True,True,0.054945054945054944
+deepseek,R59,A,Unambiguous,3,0.7,1.0,2.0,2.0,2,good,0.6666666666666666,False,2010 - fishing,2010 - fishing::R59::A,0,False,True,True,0.054945054945054944
+deepseek,R59,V,Verifiable,3,0.7,1.0,2.0,2.0,2,good,0.75,False,2010 - fishing,2010 - fishing::R59::V,0,False,True,True,0.054945054945054944
+deepseek,R7,V,Verifiable,3,0.7,1.0,2.0,2.0,2,uncertain,0.5833333333333334,False,2010 - fishing,2010 - fishing::R7::V,0,False,True,False,0.054945054945054944
+deepseek,R76,V,Verifiable,3,0.7,1.0,2.0,2.0,2,uncertain,0.5833333333333334,False,2010 - fishing,2010 - fishing::R76::V,0,False,True,False,0.054945054945054944
+deepseek,R88,V,Verifiable,3,0.7,1.0,2.0,2.0,2,good,0.75,False,2010 - fishing,2010 - fishing::R88::V,1,False,False,True,0.054945054945054944
+deepseek,R89,V,Verifiable,4,0.8,2.0,2.0,2.0,2,bad,0.6666666666666666,True,2010 - fishing,2010 - fishing::R89::V,0,False,True,False,0.054945054945054944
+kimi,R11,C,Correctness,2,0.8,4.0,-2.0,2.0,2,good,0.8333333333333334,False,2010 - fishing,2010 - fishing::R11::C,0,True,False,False,0.0
+kimi,R37,V,Verifiable,4,0.7,2.0,2.0,2.0,2,good,0.8333333333333334,False,2010 - fishing,2010 - fishing::R37::V,0,False,True,True,0.054945054945054944
+qwen,R64,V,Verifiable,2,0.85,4.0,-2.0,2.0,2,uncertain,0.3333333333333333,False,2010 - fishing,2010 - fishing::R64::V,0,True,False,False,0.054945054945054944
+qwen,R70,V,Verifiable,1,0.95,3.0,-2.0,2.0,2,uncertain,0.3333333333333333,False,2010 - fishing,2010 - fishing::R70::V,0,True,False,False,0.054945054945054944

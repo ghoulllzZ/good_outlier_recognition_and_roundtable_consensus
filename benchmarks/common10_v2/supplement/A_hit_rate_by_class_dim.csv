@@ -1,0 +1,11 @@
+﻿decision,dim,n,claim_defect,gt_pos,claim_correct
+bad,C,3,0,0,3
+bad,U,5,0,0,5
+bad,V,7,1,0,6
+good,A,3,0,1,2
+good,C,1,1,0,0
+good,V,22,4,5,13
+uncertain,A,3,0,0,3
+uncertain,C,1,1,0,0
+uncertain,U,2,2,0,0
+uncertain,V,13,10,1,4

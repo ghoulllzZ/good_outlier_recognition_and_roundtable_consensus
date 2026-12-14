@@ -1,0 +1,10 @@
+﻿treatment_key,single_rater,n_docs,docs,missing_vs_gt
+equal_weight_aggregation,,10,"1998 - themas, 2002 - evla back, 2003 - tachonet, 2004 - rlcs, 2005 - phin, 2007 - puget sound, 2009 - inventory 2.0, 2009 - peppol, 2010 - blit draft, 2010 - fishing",
+full_method,,10,"1998 - themas, 2002 - evla back, 2003 - tachonet, 2004 - rlcs, 2005 - phin, 2007 - puget sound, 2009 - inventory 2.0, 2009 - peppol, 2010 - blit draft, 2010 - fishing",
+full_method_equal_weights,,10,"1998 - themas, 2002 - evla back, 2003 - tachonet, 2004 - rlcs, 2005 - phin, 2007 - puget sound, 2009 - inventory 2.0, 2009 - peppol, 2010 - blit draft, 2010 - fishing",
+roundtable_no_weighting,,10,"1998 - themas, 2002 - evla back, 2003 - tachonet, 2004 - rlcs, 2005 - phin, 2007 - puget sound, 2009 - inventory 2.0, 2009 - peppol, 2010 - blit draft, 2010 - fishing",
+single_llm,deepseek,10,"1998 - themas, 2002 - evla back, 2003 - tachonet, 2004 - rlcs, 2005 - phin, 2007 - puget sound, 2009 - inventory 2.0, 2009 - peppol, 2010 - blit draft, 2010 - fishing",
+single_llm,glm5,10,"1998 - themas, 2002 - evla back, 2003 - tachonet, 2004 - rlcs, 2005 - phin, 2007 - puget sound, 2009 - inventory 2.0, 2009 - peppol, 2010 - blit draft, 2010 - fishing",
+single_llm,kimi,10,"1998 - themas, 2002 - evla back, 2003 - tachonet, 2004 - rlcs, 2005 - phin, 2007 - puget sound, 2009 - inventory 2.0, 2009 - peppol, 2010 - blit draft, 2010 - fishing",
+single_llm,openai_gpt,10,"1998 - themas, 2002 - evla back, 2003 - tachonet, 2004 - rlcs, 2005 - phin, 2007 - puget sound, 2009 - inventory 2.0, 2009 - peppol, 2010 - blit draft, 2010 - fishing",
+single_llm,qwen,10,"1998 - themas, 2002 - evla back, 2003 - tachonet, 2004 - rlcs, 2005 - phin, 2007 - puget sound, 2009 - inventory 2.0, 2009 - peppol, 2010 - blit draft, 2010 - fishing",

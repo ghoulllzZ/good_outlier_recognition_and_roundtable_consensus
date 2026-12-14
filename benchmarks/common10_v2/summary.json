@@ -1,0 +1,71 @@
+{
+  "generated_at": "2026-05-13T20:42:07",
+  "scope": "common10_v2_excluding_2001_hats",
+  "ground_truth": "data\\ground_truth\\GT\\final_ground_truth_current11_v2.csv",
+  "excluded_doc": "2001 - hats",
+  "docs": [
+    "1998 - themas",
+    "2002 - evla back",
+    "2003 - tachonet",
+    "2004 - rlcs",
+    "2005 - phin",
+    "2007 - puget sound",
+    "2009 - inventory 2.0",
+    "2009 - peppol",
+    "2010 - blit draft",
+    "2010 - fishing"
+  ],
+  "gt_unique_docs": 10,
+  "gt_unique_requirements": 978,
+  "gt_total_units": 3912,
+  "gt_positive_units": 240,
+  "gt_positive_rate": 0.06134969325153374,
+  "common_multi_docs": [
+    "1998 - themas",
+    "2002 - evla back",
+    "2003 - tachonet",
+    "2004 - rlcs",
+    "2005 - phin",
+    "2007 - puget sound",
+    "2009 - inventory 2.0",
+    "2009 - peppol",
+    "2010 - blit draft",
+    "2010 - fishing"
+  ],
+  "rq1_overall_alpha": 0.42317290391875984,
+  "rq1_total_outliers": 60,
+  "rq1_issues_r0_unique_total": 611,
+  "rq1_final_problems_total": 159,
+  "rq2_hard_fail_rate": 0.21666666666666667,
+  "weight_perf_alignment": {
+    "spearman_rho_mean_weight_vs_single_macro_precision": 0.49999999999999994,
+    "spearman_rho_mean_weight_vs_single_macro_recall": -0.7999999999999999,
+    "spearman_rho_mean_weight_vs_single_macro_f1": -0.8999999999999998,
+    "n_models": 5
+  },
+  "rq3_friedman": {
+    "chi2": 0.20000000000000284,
+    "p_value": 0.9048374180359583,
+    "kendall_w": 0.010000000000000142,
+    "n_docs": 10.0
+  },
+  "rq3_strict4_friedman": {
+    "chi2": 2.039999999999992,
+    "p_value": 0.5641461991984679,
+    "kendall_w": 0.06799999999999974,
+    "n_docs": 10.0
+  },
+  "rq3_weighting_ablation_pairwise": [
+    {
+      "comparison": "full_method vs full_method_equal_weights",
+      "n_docs": 3,
+      "median_delta_macro_f1": 0.0,
+      "mean_delta_macro_f1": 0.000726622724478998,
+      "mean_delta_predicted_count": -1.7,
+      "p_value": 0.75,
+      "rank_biserial": 0.3333333333333333,
+      "holm_p_value": 0.75
+    }
+  ],
+  "output_dir": "outputs\\reports\\experiment_analysis\\2026-05-13_204053_common10_v2_scope"
+}

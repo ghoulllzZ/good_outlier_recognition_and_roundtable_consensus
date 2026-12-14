@@ -1,0 +1,59 @@
+{
+  "scope": {
+    "description": "Historical engineering logs across all available documents and treatments, including runs outside common10_v2. Only aggregate counts are published here. Rates are percentages rounded to six decimal places.",
+    "raw_log_files": 44,
+    "comparison_summary_files": 83,
+    "historical_cache_documents": 11,
+    "published_cache_documents": 10
+  },
+  "online_calls": {
+    "description": "Distinct (run directory, stage, round, item or item batch, rater) keys in raw logs. A unit succeeds if any attempt has parsed_ok or fixed_parsed_ok. Other units are counted as isolated skips.",
+    "units": 5925,
+    "successful_units": 5900,
+    "skipped_units": 25,
+    "completion_pct": 99.578059
+  },
+  "exceptions_and_retries": {
+    "description": "Error events count individual failed attempts. Retried units have an attempt index above zero. Recovery means at least one successful parse in the retried unit. Recovery rate uses retried units as denominator.",
+    "caught_exceptions": 623,
+    "http_429": 316,
+    "read_timeout": 284,
+    "other": 23,
+    "retried_units": 243,
+    "recovered_units": 218,
+    "recovery_pct": 89.711934
+  },
+  "json_parsing": {
+    "description": "Each raw event counts once, including retries. Direct and repaired successes are parsed_ok and fixed_parsed_ok events. Repair rate uses fixed responses as denominator. Overall success uses (direct + repaired) / raw. A later retry is a separate response.",
+    "raw_responses": 5941,
+    "direct_successes": 5916,
+    "direct_success_pct": 99.579195,
+    "auto_repair_triggered": 23,
+    "auto_repair_recovered": 22,
+    "auto_repair_recovery_pct": 95.652174,
+    "overall_successes": 5938,
+    "overall_success_pct": 99.949503,
+    "failed_repair_responses": 1,
+    "no_repair_response_after_raw": 2,
+    "units_with_parse_failure_later_recovered": 3,
+    "outcome_coverage_description": "Direct parses plus returned repair responses, including one failed repair, divided by raw responses. Two read timeouts produced no repair response. This measures coverage of recorded outcomes.",
+    "outcome_coverage_pct": 99.966336
+  },
+  "round0_cache": {
+    "description": "Historical entry count includes all cache JSON files. Comparison tasks are score rows in treatment summaries. Live units have at least one matching raw-log key across attempts. Hits exclude final hits with prior live activity and cached errors. Hit rate uses all comparison tasks.",
+    "historical_entries": 4510,
+    "published_entries": 3921,
+    "comparison_tasks": 16847,
+    "live_requests_triggered": 1399,
+    "cache_hits": 15411,
+    "cached_error_skips": 37,
+    "cache_hit_pct": 91.476227,
+    "final_summary_hits": 15587,
+    "final_summary_live_misses": 1223,
+    "final_hits_with_live_history": 176,
+    "raw_score_responses": 1439,
+    "response_estimate_description": "For comparison with the response-count audit, subtract all raw score responses from task count. This estimate includes cached skips and counts repeated responses separately.",
+    "estimated_hits_by_response_count": 15408,
+    "estimated_hit_pct_by_response_count": 91.45842
+  }
+}

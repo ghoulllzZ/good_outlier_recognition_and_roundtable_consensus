@@ -1,0 +1,3 @@
+﻿treatment_key,single_rater,n_docs,mean_macro_precision,mean_macro_recall,mean_macro_f1,median_macro_f1,mean_predicted_count
+full_method,,10,0.09013435618500273,0.1354315476190476,0.07109508849735655,0.039106973434535106,15.9
+full_method_equal_weights,,10,0.09104742703533027,0.13793154761904763,0.07036846577287754,0.03753327190827191,17.6

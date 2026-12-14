@@ -1,0 +1,11 @@
+﻿decision,dim,n_events
+bad,U,5
+bad,C,3
+bad,V,7
+good,A,3
+good,C,1
+good,V,22
+uncertain,U,2
+uncertain,A,3
+uncertain,C,1
+uncertain,V,13

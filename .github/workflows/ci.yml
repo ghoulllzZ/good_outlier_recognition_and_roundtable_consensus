@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install ".[dev]"
+      - run: ruff check src scripts tests
+      - run: pytest -q
+      - name: Offline CLI smoke tests
+        run: |
+          req-roundtable demo
+          req-roundtable replay --doc "2003 - tachonet" --treatment equal_weight_aggregation --eval-gt
+          req-roundtable benchmark --format markdown
+          req-roundtable report "benchmarks/showcase_runs/2009 - peppol.json" --out /tmp/peppol.html
+          test -s /tmp/peppol.html
