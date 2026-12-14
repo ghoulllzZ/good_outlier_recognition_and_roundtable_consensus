@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$doc · Requirements roundtable</title>
+<style>
+:root{--navy:#102941;--slate:#50647a;--green:#04765f;--amber:#905100;--rule:#d4dfea;--paper:#f2f6f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--navy);font:15px/1.55 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,.wrap{width:min(1140px,92%);margin:auto}
+header{background:var(--navy);color:white;padding:26px 0 20px}
+.brand,h3,small{font:600 12px/1.5 "Consolas",monospace;letter-spacing:.09em;text-transform:uppercase}
+.brand{color:#8ee8cd;display:flex;gap:10px;align-items:center}
+h1{margin:10px 0 4px;font:normal clamp(30px,4vw,48px)/1.15 Georgia,serif;overflow-wrap:anywhere}
+h2{font-size:18px;margin:0 0 12px}
+h3{color:var(--slate);margin:0 0 6px}
+.heading,.identity,.filters,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.heading{justify-content:space-between;margin-bottom:20px}
+.mode{color:#b6cdda;font-family:Consolas,monospace}
+.gt{color:#b2f7e1;border:1px solid #40716f;border-radius:6px;padding:8px 14px;font-size:14px}
+.stats{display:grid;grid-template-columns:1fr 1.3fr 1.4fr 1.3fr;border-top:1px solid #385068;padding-top:20px}
+.stats div{display:flex;flex-direction:column;gap:4px;padding:0 16px;border-left:1px solid #385068}
+.stats div:first-child{padding-left:0;border:0}
+.stats b{font-size:22px;line-height:1.25}
+small,.stats span{color:#c2d5e3}
+.stats span,footer,.support,.weight,output{font-size:13px}
+nav{gap:22px;border-bottom:1px solid var(--rule);margin-bottom:22px}
+button,input{font:inherit;color:inherit;border-radius:6px;border:1px solid var(--rule);background:white;padding:7px 14px}
+button{cursor:pointer;font-weight:600;font-size:14px}
+button:hover{color:var(--green);background:#e4f6ef}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d58c24;outline-offset:2px}
+nav button{padding:18px 0 14px;background:none;border:0;border-radius:0;border-bottom:3px solid transparent;color:var(--slate)}
+nav button[aria-pressed=true]{border-color:var(--green);color:var(--green)}
+.filters{gap:6px;margin-bottom:18px}
+.filters button{min-width:40px;text-transform:capitalize}
+.filters button[aria-pressed=true]{color:white;background:var(--navy);border-color:var(--navy)}
+input{min-width:0;margin-left:8px;width:clamp(220px,28vw,360px);font-size:14px}
+output,.support{margin-left:auto;color:var(--slate)}
+main{padding-bottom:48px}
+article{border-radius:10px;background:white;border:1px solid var(--rule);padding:18px 26px;margin-bottom:16px;overflow-wrap:anywhere;min-width:0}
+.identity strong{font:700 18px Consolas,monospace}
+.pill{border-radius:5px;padding:3px 9px;background:#e9f1fb;color:#295586;font-size:13px;font-weight:600}
+.good,.proposal{color:#055742;background:#e8f7f2}
+.bad{color:#993729;background:#ffede9}
+.uncertain{color:var(--amber);background:#fff3d8}
+.support b{color:var(--navy);font:700 16px Consolas,monospace}
+.requirement{margin:12px 0;max-width:94ch;font-size:16px}
+summary{cursor:pointer}
+details[open] summary{font-size:0}
+details[open] summary:after{content:"Collapse requirement";font:600 14px system-ui;color:var(--green)}
+.notes,.plots{display:grid;grid-template-columns:1fr 1.5fr;gap:22px}
+.notes{border-top:1px solid var(--rule);padding-top:12px}
+.notes>div:first-child{padding:9px 0}
+.proposal{border-left:3px solid var(--green);padding:9px 16px;border-radius:0 6px 6px 0}
+.proposal h3{color:var(--green)}
+footer{margin-top:12px;color:var(--slate)}
+.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 26px;margin:24px 0}
+label{display:grid;grid-template-columns:92px 1fr 26px;align-items:center;gap:6px;font-size:13px;color:var(--slate)}
+meter{width:100%;height:14px;accent-color:var(--green)}
+meter::-webkit-meter-optimum-value{background:var(--green)}
+.plots{grid-template-columns:1.4fr 1fr;gap:16px}
+.scroll{overflow:auto}
+svg{display:block;width:100%;font:14px "Segoe UI",system-ui;fill:var(--navy)}
+.brand svg{width:27px}
+.weight{padding:9px 0;color:var(--slate)}
+.weight strong,.weight b{font-size:15px;color:var(--navy)}
+.weight b{float:right}
+.weight svg{margin:6px 0}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}
+td,th{text-align:right;padding:9px 10px;border-bottom:1px solid var(--rule)}
+th{color:var(--slate);background:var(--paper);font-size:13px}
+td:first-child,th:first-child{text-align:left}
+tr:hover{background:#eefaf5}
+@media(max-width:940px){
+  .stats,.bars{grid-template-columns:1fr 1fr;row-gap:18px}
+  .stats div:nth-child(odd){border:0;padding-left:0}
+  .plots{grid-template-columns:1fr}
+  nav{gap:0;justify-content:space-between}
+  nav button{font-size:13px}
+}
+@media(max-width:760px){
+  nav{display:grid;grid-template-columns:1fr 1fr}
+  nav button{padding:10px 3px}
+  .notes,.bars{grid-template-columns:1fr;gap:8px}
+  article{padding:16px}
+  .support{margin:0;width:100%}
+  .filters input{order:2;margin:4px 0;width:100%}
+  .stats b{font-size:18px}
+  .stats span,small{font-size:11px}
+  .stats div{padding:0 8px}
+  .filters button{padding:7px 9px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="6" stroke-dasharray="10 3.82"/><circle cx="16" cy="16" r="4" fill="currentColor"/></svg>Requirements roundtable</div>
+<div class="heading"><div><h1>$doc</h1><div class="mode">$treatment &nbsp; $mode</div></div>$gt</div>
+<div class="stats">
+<div><small>Requirements</small><b>$requirements</b><span>U · A · C · V</span></div>
+<div><small>$issue_label</small><b>$initial → $final</b><span>$issue_detail</span></div>
+<div><small>Consensus · Round $rounds</small><b>$status</b><span>Final Jaccard &nbsp; $jaccard</span></div>
+<div><small>Outlier decisions</small><b>$good / $bad / $uncertain</b><span>Good / Bad / Uncertain</span></div>
+</div></div></header>
+<main>
+<nav aria-label="Report sections">
+<button aria-controls="issues" aria-pressed="true">Final issue list</button>
+<button aria-controls="outliers" aria-pressed="false">Outlier microscope</button>
+<button aria-controls="rounds" aria-pressed="false">Convergence &amp; model weights</button>
+<button aria-controls="benchmarks" aria-pressed="false">Benchmark &amp; reliability</button>
+</nav>
+<section id="issues">$issue_filters$issues<p hidden>No matching issues. Clear the search or choose All to see the full list.</p></section>
+<section id="outliers" hidden>$outlier_filters$outliers<p hidden>No outlier events for this selection.</p></section>
+<section id="rounds" hidden><div class="plots">
+<article><h2>Roundtable convergence</h2><div class="scroll">$trajectory</div></article>
+<article><h2>Model profile &amp; fixed global weight</h2>$weights</article>
+</div></section>
+<section id="benchmarks" hidden>$tables</section>
+</main>
+<script>
+const tabs = document.querySelectorAll('nav button');
+for (const tab of tabs) {
+  tab.addEventListener('click', () => {
+    for (const button of tabs) {
+      const selected = button === tab;
+      button.setAttribute('aria-pressed', String(selected));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+    }
+  });
+}
+for (const toolbar of document.querySelectorAll('.filters')) {
+  const panel = toolbar.parentElement;
+  const cards = [...panel.querySelectorAll('article')];
+  const text = cards.map(card => card.textContent.toLowerCase());
+  const search = toolbar.querySelector('input');
+  const buttons = toolbar.querySelectorAll('button');
+  function filter() {
+    const kind = toolbar.querySelector('[aria-pressed=true]').dataset.filter;
+    const query = search ? search.value.trim().toLowerCase() : '';
+    let count = 0;
+    cards.forEach((card, index) => {
+      card.hidden = Boolean((kind && card.dataset.kind !== kind) || !text[index].includes(query));
+      if (!card.hidden) count++;
+    });
+    toolbar.querySelector('output').textContent = count + ' of ' + cards.length;
+    const message = panel.querySelector('p');
+    if (!cards.length) message.textContent = 'No records in this run.';
+    message.hidden = count > 0;
+  }
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+      filter();
+    });
+  }
+  if (search) search.addEventListener('input', filter);
+  filter();
+}
+</script>
+</body>
+</html>
