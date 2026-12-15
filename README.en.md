@@ -46,6 +46,11 @@ The workbench listens on `127.0.0.1:8501` by default. In Windows PowerShell 5.1,
 
 ## Seven-stage architecture
 
+![Overall seven-stage workflow of the outlier-aware consensus framework](docs/assets/fig1_overall_workflow.png)
+
+<details>
+<summary>Expand engineering dataflow and baseline branches (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     A["1 · Read requirements CSV (item, text) and model settings"] --> B["2 · Independent R0 reviews or cached scores (U/A/C/V)"]
@@ -57,6 +62,8 @@ flowchart TD
     F -->|"Converged or stopped"| G["7 · Findings, GT evaluation, Excel, HTML and Streamlit"]
     C -->|"Single model or equal aggregation"| G
 ```
+
+</details>
 
 ### Four engineering decisions
 

@@ -46,6 +46,11 @@ pip install -e ".[ui,dev]" && req-roundtable ui
 
 ## 七阶段架构
 
+![离群感知多智能体协商框架整体七阶段工作流](docs/assets/fig1_overall_workflow.png)
+
+<details>
+<summary>展开查看工程数据流与基线分支（Mermaid）</summary>
+
 ```mermaid
 flowchart TD
     A["1 · 读取需求 CSV (item, text) 与模型配置"] --> B["2 · R0 独立评审或缓存回放 (U/A/C/V)"]
@@ -57,6 +62,8 @@ flowchart TD
     F -->|"收敛或停止"| G["7 · 问题清单、GT 评估、Excel、HTML 与 Streamlit"]
     C -->|"单模型或等权聚合"| G
 ```
+
+</details>
 
 ### 四个关键工程决策
 
